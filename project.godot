@@ -1,0 +1,21 @@
+config_version=5
+
+[application]
+
+config/name="godot-CG"
+config/description="Charts and graphs for Godot"
+run/main_scene="res://demo/demo.tscn"
+config/features=PackedStringArray("4.6")
+
+[display]
+
+window/size/viewport_width=1100
+window/size/viewport_height=760
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_cg/plugin.cfg")
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"

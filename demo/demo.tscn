@@ -1,0 +1,146 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://demo/demo.gd" id="1"]
+[ext_resource type="Script" path="res://addons/godot_cg/bar_chart.gd" id="2"]
+[ext_resource type="Script" path="res://addons/godot_cg/pie_chart.gd" id="3"]
+
+[node name="Demo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Back" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="Box" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Head" type="HBoxContainer" parent="Margin/Box"]
+layout_mode = 2
+
+[node name="Said" type="Label" parent="Margin/Box/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Point at a chart, or click it"
+
+[node name="Dark" type="Button" parent="Margin/Box/Head"]
+layout_mode = 2
+toggle_mode = true
+text = "Dark"
+
+[node name="Grid" type="GridContainer" parent="Margin/Box"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 48
+theme_override_constants/v_separation = 40
+columns = 2
+
+[node name="Week" type="Control" parent="Margin/Box/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("2")
+highlight = "Today"
+show_values = 1
+data = {
+"Fri": 82.0,
+"Sat": 221.5,
+"Sun": 187.0,
+"Mon": 93.0,
+"Tue": 105.0,
+"Wed": 117.0,
+"Today": 85.0
+}
+prefix = "$"
+decimals = 2
+
+[node name="Hours" type="Control" parent="Margin/Box/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("2")
+show_grid = true
+
+[node name="Machines" type="Control" parent="Margin/Box/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("2")
+horizontal = true
+show_values = 2
+data = {
+"lobby-left": 96,
+"back-room-racing": 88,
+"lobby-right": 71,
+"corner": 54,
+"window": 22
+}
+suffix = " games"
+
+[node name="Change" type="Control" parent="Margin/Box/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("2")
+show_values = 2
+show_grid = true
+data = {
+"Sep": 14.0,
+"Oct": -6.5,
+"Nov": 9.0,
+"Dec": 21.0,
+"Jan": -11.0
+}
+suffix = "%"
+
+[node name="Pie" type="Control" parent="Margin/Box/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("3")
+data = {
+"Passed": 212,
+"Failed": 18,
+"Skipped": 31,
+"Not run yet": 64
+}
+
+[node name="Ring" type="Control" parent="Margin/Box/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("3")
+hole = 0.62
+legend_values = true
+center_text = "$890.50"
+center_note = "This week"
+data = {
+"Play time": 512.5,
+"Drinks": 201.0,
+"Snacks": 98.0,
+"Merch": 79.0
+}
+prefix = "$"
+decimals = 2
+
+[connection signal="toggled" from="Margin/Box/Head/Dark" to="." method="_on_dark_toggled"]
